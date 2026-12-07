@@ -2,16 +2,26 @@
 #include "helper.h"
 #include <iostream>
 using namespace std;
+void B1() {
+
+}
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
     img.W = 300;
     img.H = 600;
+    int n = 100;
+    img.pic[50][n][0] = 255;
+    img.pic[50][n][1] = 0;
+    img.pic[50][n][2] = 0;
+       
+
 
     cout << "Q: quit\n";
 
     while (display(img, 60)) {
+
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
