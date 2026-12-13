@@ -2,10 +2,7 @@
 #include "helper.h"
 #include <iostream>
 using namespace std;
-void B1(Picture& img,int row,int col,unsigned char color) {
-    unsigned char r = color;
-    unsigned char g = color;
-    unsigned char b = color;
+void B1(Picture& img,int row,int col,unsigned char r, unsigned char g, unsigned char b ) {
     int rows = row + 29;
     int cols = col+ 29;
     int orgcol = col;
@@ -13,7 +10,7 @@ void B1(Picture& img,int row,int col,unsigned char color) {
     while (row < rows) {
         col = orgcol;
         while (col <cols) {
-            if (color == 0) {
+            if (r == 0 and g==0 and b==0) {
                 if (img.pic[row][col][0] != gray and img.pic[row][col][1] != gray and img.pic[row][col][2] != gray) {
                     img.pic[row][col][0] = r;
                     img.pic[row][col][1] = g;
@@ -30,190 +27,192 @@ void B1(Picture& img,int row,int col,unsigned char color) {
         row++;
     }
 }
-void cube(Picture& img, int row, int col,unsigned char colour) {
+void cube(Picture& img, int row, int col,unsigned char r, unsigned char g, unsigned char b ) {
     int rowd = row + 30;
-    B1(img, row, col, colour);
-    B1(img, row, (col + 30), colour);
-    B1(img, rowd, col, colour);
-    B1(img, rowd, (col + 30), colour);
+    B1(img, row, col,r,g,b);
+    B1(img, row, (col + 30),r,g,b);
+    B1(img, rowd, col,r,g,b);
+    B1(img, rowd, (col + 30), r,g,b);
 
 }
-void Lblock(Picture& img, int row, int col, unsigned char colour, int position) {
+void Lblock(Picture& img, int row, int col, int position, unsigned char r, unsigned char g, unsigned char b ) {
     if (position == 1) {
+        if(row<30){
+            row = 30;
+        }
         int rowd = row + 30;
-        int rowdd = rowd + 30;
-        B1(img, row, col, colour);
-        B1(img, row, (col + 30), colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
+        int rowb = row - 30;
+        B1(img, rowb, col,r,g,b);
+        B1(img, rowb, (col + 30),r,g,b);
+        B1(img, row, col,r,g,b);
+        B1(img, rowd, col,r,g,b);
     }
     else if (position == 2) {
         int coln = col + 30;
         int colnn = coln + 30;
         int rowd = row + 30;
-        B1(img, row, colnn, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowd, colnn, colour);
+        B1(img, row, colnn,r,g,b);
+        B1(img, rowd, col, r,g,b);
+        B1(img, rowd, coln,r,g,b);
+        B1(img, rowd, colnn,r,g,b);
     }
     else if (position == 3) {
         int rowd = row + 30;
-        int rowdd = rowd + 30;
+        int rowb = row - 30;
         int coln = col + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
-        B1(img, rowdd, coln, colour);
+        B1(img, rowb, col,r,g,b);
+        B1(img, row, col,r,g,b);
+        B1(img, rowd, col,r,g,b);
+        B1(img, rowd, coln,r,g,b);
     }
     else if (position == 4) {
         int coln = col + 30;
         int colnn = coln + 30;
         int rowd = row + 30;
-        B1(img, row, col, colour);
-        B1(img, row, coln, colour);
-        B1(img, row, colnn, colour);
-        B1(img, rowd, col, colour);
+        B1(img, row, col,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, row, colnn,r,g,b);
+        B1(img, rowd, col,r,g,b);
     }
 }
-void line(Picture& img, int row, int col, unsigned char colour, int position) {
+void line(Picture& img, int row, int col, int position, unsigned char r, unsigned char g, unsigned char b ) {
     if (position == 1) {
         int rowd = row + 30;
         int rowdd = rowd + 30;
         int rowddd = rowdd + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
-        B1(img, rowddd, col, colour);
+        B1(img, row, col, r,g,b);
+        B1(img, rowd, col,r,g,b);
+        B1(img, rowdd, col,r,g,b);
+        B1(img, rowddd, col,r,g,b);
     }
     if (position == 2) {
         int coln = col + 30;
         int colnn = coln + 30;
         int colnnn = colnn + 30;
-        B1(img, row, col, colour);
-        B1(img, row, coln, colour);
-        B1(img, row, colnn, colour);
-        B1(img, row, colnnn, colour);
+        B1(img, row, col,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, row, colnn,r,g,b);
+        B1(img, row, colnnn,r,g,b);
     }
 }
-void Zblock(Picture& img, int row, int col, unsigned char colour, int position) {
+void Zblock(Picture& img, int row, int col, int position, unsigned char r, unsigned char g, unsigned char b ) {
     if (position == 1) {
         int rowd = row + 30;
         int coln = col + 30;
         int colnn = coln + 30;
-        B1(img, row, col, colour);
-        B1(img, row, coln, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowd, colnn, colour);
+        B1(img, row, col,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, rowd, coln,r,g,b);
+        B1(img, rowd, colnn,r,g,b);
     }
     if (position == 2) {
         int coln = col + 30;
         int rowd = row + 30;
-        int rowdd = rowd + 30;
-        B1(img, row, coln, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
+        int rowb = row - 30;
+        B1(img, rowb, coln,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, row, col,r,g,b);
+        B1(img, rowd, col,r,g,b);
     }
 }
-void Tblock(Picture& img, int row, int col, unsigned char colour, int position) {
+void Tblock(Picture& img, int row, int col, int position,unsigned char r, unsigned char g, unsigned char b ) {
     if (position == 1) {
         int rowd = row + 30;
         int colb = col - 30;
         int coln = col + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowd, colb, colour);
+        B1(img, row, col,r,g,b);
+        B1(img, rowd, col,r,g,b);
+        B1(img, rowd, coln,r,g,b);
+        B1(img, rowd, colb,r,g,b);
     }
     if (position == 2) {
         int rowd = row + 30;
-        int rowdd = rowd + 30;
+        int rowb = row - 30;
         int coln = col + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowdd, col, colour);
-        B1(img, rowd, col, colour);
+        B1(img, rowb, col,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, rowd, col,r,g,b);
+        B1(img, row, col,r,g,b);
     }
     if (position == 3) {
         int rowd = row + 30;
         int colb = col - 30;
         int coln = col + 30;
-        int rowdd = rowd + 30;
-        B1(img, row, col, colour);
-        B1(img, row, coln, colour);
-        B1(img, row, colb, colour);
-        B1(img, rowd, col, colour);
+        int rowb = row - 30;
+        B1(img, rowb, col,r,g,b);
+        B1(img, rowb, coln,r,g,b);
+        B1(img, rowb, colb,r,g,b);
+        B1(img, row, col,r,g,b);
     }
     if (position == 4) {
         int rowd = row + 30;
-        int rowdd = rowd + 30;
-        int colb = col - 30;
+        int rowb = row - 30;
         int coln = col + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, colb, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
+        B1(img, rowb, coln, r, g, b);
+        B1(img, row, col, r, g, b);
+        B1(img, row, coln, r, g, b);
+        B1(img, rowd, coln, r, g, b);
     }
 }
-void Sblock(Picture& img, int row, int col, unsigned char colour, int position) {
+void Sblock(Picture& img, int row, int col, int position,unsigned char r, unsigned char g, unsigned char b ) {
     if (position == 1) {
         int rowd = row + 30;
         int coln = col + 30;
         int colb = col - 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, colb, colour);
-        B1(img, row, coln, colour);
-        B1(img, rowd, col, colour);
+        B1(img, row, col,r,g,b);
+        B1(img, rowd, colb,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, rowd, col,r,g,b);
     }
     if (position == 2) {
         int rowd = row + 30;
         int coln = col + 30;
-        int rowdd = rowd + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, coln, colour);
+        int rowb = row - 30;
+        B1(img, rowb, col,r,g,b);
+        B1(img, row, coln,r,g,b);
+        B1(img, row, col,r,g,b);
+        B1(img, rowd, coln,r,g,b);
     }
 }
-void Jblock(Picture& img, int row, int col, unsigned char colour, int position) {
+void Jblock(Picture& img, int row, int col,int position, unsigned char r,unsigned char g, unsigned char b ) {
     if (position == 1) {
         int colb = col - 30;
         int rowd = row + 30;
         int coln = col + 30;
-        B1(img, rowd, col, colour);
-        B1(img, row, colb, colour);
-        B1(img, rowd, colb, colour);
-        B1(img, rowd, coln, colour);
+        B1(img, rowd, col, r,g,b);
+        B1(img, row, colb, r,g,b);
+        B1(img, rowd, colb, r,g,b);
+        B1(img, rowd, coln, r,g,b);
     }
     else if (position == 2) {
         int rowd = row + 30;
-        int rowdd = rowd + 30;
+        int rowu = row - 30;
         int coln = col + 30;
-        B1(img, row, col, colour);
-        B1(img, row, coln, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
+        B1(img, rowu, col, r,g,b);
+        B1(img, rowu, coln, r,g,b);
+        B1(img, row, col, r,g,b);
+        B1(img, rowd, col, r,g,b);
     }
     else if (position == 3) {
         int rowd = row + 30;
         int coln = col + 30;
         int colb = col - 30;
-        int rowdd = rowd + 30;
-        B1(img, rowd, col, colour);
-        B1(img, rowd, coln, colour);
-        B1(img, rowd, colb, colour);
-        B1(img, rowdd, coln, colour);
+        int rowu = row - 30;
+        B1(img, row, col, r,g,b);
+        B1(img, row, coln, r,g,b);
+        B1(img, row, colb, r,g,b);
+        B1(img, rowd, coln, r,g,b);
 
     }
     else if (position == 4) {
         int rowd = row + 30;
         int coln = col + 30;
         int colb = col - 30;
-        int rowdd = rowd + 30;
-        B1(img, row, col, colour);
-        B1(img, rowd, col, colour);
-        B1(img, rowdd, col, colour);
-        B1(img, rowdd, colb, colour);
+        int rowu = row - 30;
+        B1(img, rowu, col, r,g,b);
+        B1(img, row, col, r,g,b);
+        B1(img, rowd, col, r,g,b);
+        B1(img, rowd, colb,r,g,b);
     }
 }
 void grid(Picture& img) {
@@ -269,16 +268,32 @@ int main() {
     int rows =0;
     int cols = 90;
     int position = 1;
+    int block = 3; 
+    cout << block;
     
     while (display(img,60)) {
-        allblack(img, rows);
         grid(img);
-        //cube(img, rows, cols, 0);
-        //Lblock(img, rows, cols, 0, position);
-        //line(img, rows, cols, 0, position);
-        //Zblock(img, rows, cols, 0, position);
-        Tblock(img, rows, cols, 0, position);
-        //Jblock(img, rows, cols, 0, position);
+        if(block==1){
+        cube(img, rows, cols, 0,0,0);
+        }
+        else if (block == 2) {
+            Lblock(img, rows, cols, position,0,0,0);
+        }
+        else if (block == 3) {
+            line(img, rows, cols, position,0,0,0);
+        }
+        else if (block == 4) {
+            Zblock(img, rows, cols, position,0,0,0);
+        }
+        else if (block == 5) {
+            Tblock(img, rows, cols, position,0,0,0);
+        }
+        else if (block == 6) {
+            Jblock(img, rows, cols, position,0,0,0);
+        }
+        else if (block == 7) {
+            Sblock(img, rows, cols, position,0,0,0);
+        }
         rows = rows +1;
         
         
@@ -291,26 +306,64 @@ int main() {
         
         if (is_key_pressed(265)) {
             position = position + 1;
-            if (position > 4) {
+            if (position > 2 and (block == 3 or block == 4 or block == 7)) {
+                position = 1;
+            }
+            else if (position > 4 and (block==6 or block==2 or block==5)) {
                 position = 1;
             }
         }
-        if (cols >= (img.W - 42)) {
-            cols = img.W - 42;
+        if (cols >= (img.W - 60)) {
+            cols = img.W - 60;
         }
         if (cols <= 0) {
             cols = 0;
         }
-        //cube(img, rows, cols, 255);
-        //Lblock(img, rows, cols, 255, position);
-        //line(img, rows, cols, 255, position);
-        //Zblock(img, rows, cols, 255, position);
-        Tblock(img, rows, cols, 255, position);
-        //Jblock(img, rows, cols, 255, position);
-        if (rows >= (img.H - 42)) {
-            rows = img.H-42;
+        if (block == 1) {
+            cube(img, rows, cols,255,213,0);
         }
-        
+        else if (block == 2) {
+            Lblock(img, rows, cols, position,255,151,8);
+        }
+        else if(block==3){
+        line(img, rows, cols, position,1,221,234);}
+        else if (block == 4) {
+            Zblock(img, rows, cols, position,234,20,28);
+        }
+        else if (block == 5) {
+            Tblock(img, rows, cols, position,211,10,178);
+        }
+        else if (block == 6) {
+            Jblock(img, rows, cols, position,0,119,211);
+        }
+        else if (block == 7) {
+            Sblock(img, rows, cols, position,83,218,63);
+        }
+
+        if (block == 3 and position == 1) {
+            if (rows >= (img.H - 120)) {
+                rows = 1;
+                cols = 90;
+                position = 1;
+                block = rand() % 7 + 1;
+            }
+        }
+        else if (block == 3 and position == 2) {
+            if (rows >= (img.H - 30)) {
+                rows = 1;
+                cols = 90;
+                position = 1;
+                block = rand() % 7 + 1;
+            }
+        }
+        else {
+            if (rows >= (img.H - 60)) {
+                rows = 1;
+                cols = 90;
+                position = 1;
+                block = rand() % 7 + 1;
+            }
+        }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
