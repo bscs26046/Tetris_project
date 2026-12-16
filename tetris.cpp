@@ -158,11 +158,11 @@ void Sblock(Picture& img, int row, int col, int position,unsigned char r, unsign
     if (position == 1) {
         int rowd = row + 30;
         int coln = col + 30;
-        int colb = col - 30;
-        B1(img, row, col,r,g,b);
-        B1(img, rowd, colb,r,g,b);
+        int colnn = coln + 30;
         B1(img, row, coln,r,g,b);
         B1(img, rowd, col,r,g,b);
+        B1(img, row, colnn,r,g,b);
+        B1(img, rowd, coln,r,g,b);
     }
     if (position == 2) {
         int rowd = row + 30;
@@ -176,13 +176,14 @@ void Sblock(Picture& img, int row, int col, int position,unsigned char r, unsign
 }
 void Jblock(Picture& img, int row, int col,int position, unsigned char r,unsigned char g, unsigned char b ) {
     if (position == 1) {
-        int colb = col - 30;
+        
         int rowd = row + 30;
         int coln = col + 30;
-        B1(img, rowd, col, r,g,b);
-        B1(img, row, colb, r,g,b);
-        B1(img, rowd, colb, r,g,b);
+        int colnn = coln + 30;
         B1(img, rowd, coln, r,g,b);
+        B1(img, row, col, r,g,b);
+        B1(img, rowd, col, r,g,b);
+        B1(img, rowd, colnn, r,g,b);
     }
     else if (position == 2) {
         int rowd = row + 30;
@@ -196,12 +197,12 @@ void Jblock(Picture& img, int row, int col,int position, unsigned char r,unsigne
     else if (position == 3) {
         int rowd = row + 30;
         int coln = col + 30;
-        int colb = col - 30;
+        int colnn = coln + 30;
         int rowu = row - 30;
         B1(img, row, col, r,g,b);
         B1(img, row, coln, r,g,b);
-        B1(img, row, colb, r,g,b);
-        B1(img, rowd, coln, r,g,b);
+        B1(img, row, colnn, r,g,b);
+        B1(img, rowd, colnn, r,g,b);
 
     }
     else if (position == 4) {
@@ -209,10 +210,10 @@ void Jblock(Picture& img, int row, int col,int position, unsigned char r,unsigne
         int coln = col + 30;
         int colb = col - 30;
         int rowu = row - 30;
-        B1(img, rowu, col, r,g,b);
-        B1(img, row, col, r,g,b);
-        B1(img, rowd, col, r,g,b);
-        B1(img, rowd, colb,r,g,b);
+        B1(img, rowu, coln, r,g,b);
+        B1(img, row, coln, r,g,b);
+        B1(img, rowd, coln, r,g,b);
+        B1(img, rowd, col,r,g,b);
     }
 }
 void grid(Picture& img) {
@@ -238,6 +239,153 @@ void grid(Picture& img) {
     }
     
 }
+    void blockspace(int row, int col, int block, int position, int(&blocks)[20][10]) {
+        int rows = row / 30;
+        int cols = col / 30;
+
+        if (block == 1) {
+            blocks[rows][cols] = 1;
+            blocks[rows][cols + 1] = 1;
+            blocks[rows + 1][cols] = 1;
+            blocks[rows + 1][cols + 1] = 1;
+        }
+        else if (block == 2) {
+            if (position == 1) {
+                blocks[rows - 1][cols] = 2;
+                blocks[rows - 1][cols + 1] = 2;
+                blocks[rows][cols] = 2;
+                blocks[rows + 1][cols] = 2;
+            }
+            else if (position == 2) {
+                blocks[rows][cols + 2] = 2;
+                blocks[rows + 1][cols] = 2;
+                blocks[rows + 1][cols + 1] = 2;
+                blocks[rows + 1][cols + 2] = 2;
+            }
+            else if (position == 3) {
+                blocks[rows - 1][cols] = 2;
+                blocks[rows][cols] = 2;
+                blocks[rows + 1][cols] = 2;
+                blocks[rows + 1][cols + 1] = 2;
+            }
+            else if (position == 4) {
+                blocks[rows][cols] = 2;
+                blocks[rows][cols + 1] = 2;
+                blocks[rows][cols + 2] = 2;
+                blocks[rows + 1][cols] = 2;
+            }
+        }
+        else if (block == 3) {
+            if (position == 1) {
+                blocks[rows][cols] = 3;
+                blocks[rows + 1][cols] = 3;
+                blocks[rows + 2][cols] = 3;
+                blocks[rows + 3][cols] = 3;
+            }
+            else if (position == 2) {
+                blocks[rows][cols] = 3;
+                blocks[rows][cols + 1] = 3;
+                blocks[rows][cols + 2] = 3;
+                blocks[rows][cols + 3] = 3;
+            }
+        }
+        else if (block == 4) {
+            if (position == 1) {
+                blocks[rows][cols] = 4;
+                blocks[rows][cols + 1] = 4;
+                blocks[rows + 1][cols + 1] = 4;
+                blocks[rows + 1][cols + 2] = 4;
+            }
+            else if (position == 2) {
+                blocks[rows - 1][cols + 1] = 4;
+                blocks[rows][cols + 1] = 4;
+                blocks[rows][cols] = 4;
+                blocks[rows + 1][cols] = 4;
+            }
+        }
+        else if (block == 5) {
+            if (position == 1) {
+                blocks[rows][cols] = 5;
+                blocks[rows + 1][cols] = 5;
+                blocks[rows + 1][cols + 1] = 5;
+                blocks[rows + 1][cols - 1] = 5;
+            }
+            else if (position == 2) {
+                blocks[rows - 1][cols] = 5;
+                blocks[rows][cols + 1] = 5;
+                blocks[rows + 1][cols] = 5;
+                blocks[rows][cols] = 5;
+            }
+            else if (position == 3) {
+                blocks[rows - 1][cols] = 5;
+                blocks[rows - 1][cols + 1] = 5;
+                blocks[rows - 1][cols - 1] = 5;
+                blocks[rows][cols] = 5;
+            }
+            else if (position == 4) {
+                blocks[rows - 1][cols + 1] = 5;
+                blocks[rows][cols] = 5;
+                blocks[rows][cols + 1] = 5;
+                blocks[rows + 1][cols + 1] = 5;
+            }
+        }
+        else if (block == 6) {
+            if (position == 1) {
+                blocks[rows + 1][cols + 1] = 6;
+                blocks[rows][cols] = 6;
+                blocks[rows + 1][cols] = 6;
+                blocks[rows + 1][cols + 2] = 6;
+            }
+            else if (position == 2) {
+                blocks[rows - 1][cols] = 6;
+                blocks[rows - 1][cols + 1] = 6;
+                blocks[rows][cols] = 6;
+                blocks[rows + 1][cols] = 6;
+            }
+            else if (position == 3) {
+                blocks[rows][cols] = 6;
+                blocks[rows][cols + 1] = 6;
+                blocks[rows][cols + 2] = 6;
+                blocks[rows + 1][cols + 2] = 6;
+            }
+            else if (position == 4) {
+                blocks[rows - 1][cols + 1] = 6;
+                blocks[rows][cols + 1] = 6;
+                blocks[rows + 1][cols + 1] = 6;
+                blocks[rows + 1][cols] = 6;
+            }
+        }
+        else if (block == 7) {
+            if (position == 1) {
+                blocks[rows][cols + 1] = 7;
+                blocks[rows + 1][cols] = 7;
+                blocks[rows][cols + 2] = 7;
+                blocks[rows + 1][cols + 1] = 7;
+            }
+            else if (position == 2) {
+                blocks[rows - 1][cols] = 7;
+                blocks[rows][cols + 1] = 7;
+                blocks[rows][cols] = 7;
+                blocks[rows + 1][cols + 1] = 7;
+            }
+        }
+    }
+    int hitBlock(int row, int col, int block, int position, int(&blocks)[20][10]) {
+        int temp[20][10] = { 0 };
+        blockspace(row, col, block, position, temp);
+        int r = 0;
+        while (r < 20) {
+            int c = 0;
+            while (c < 10) {
+                if (temp[r][c]!=0 and blocks[r][c]!=0) {
+                    return 1;
+                }
+                c++;
+            }
+            r++;
+        }
+        return 0;
+    }
 void allblack(Picture& img,int row) {
     if (row > 1) {
         int col = 0;
@@ -258,18 +406,17 @@ void allblack(Picture& img,int row) {
 Picture img; // Draw everything into ths Picture and display() will show it in a window.
 
 int main() {
-    cout << "ajeeb";
     img.W = 300;
     img.H = 600;
     
    
 
     cout << "Q: quit\n";
-    int rows =0;
+    int rows =30;
     int cols = 90;
     int position = 1;
-    int block = 3; 
-    cout << block;
+    int block =rand()%7+1; 
+    int blocks[20][10] = {0};
     
     while (display(img,60)) {
         grid(img);
@@ -296,7 +443,19 @@ int main() {
         }
         rows = rows +1;
         
-        
+        if (is_key_down(264)) {
+            rows = rows + 10;
+            if (rows >= (img.H - 30) and block == 3 and position == 2) {
+                rows = img.H - 30;
+            }
+            else if (block == 3 and position==1 and rows >= (img.H - 120)) {
+                rows = img.H - 120;
+            }
+            else if(rows >= (img.H - 60)){
+                rows = img.H - 60;
+
+            }
+        }
         if (is_key_pressed(263) and rows<=(img.H-42)) {
             cols = cols - 30;
         }
@@ -313,11 +472,67 @@ int main() {
                 position = 1;
             }
         }
+        if (block == 3 and position == 1) {
+            if (cols >= (img.W - 30)) {
+                cols = img.W - 30;
+            }
+        }
+        else if (block == 3 and position == 2) {
+            if (cols >= (img.W - 120)) {
+                cols = img.W - 120;
+            }
+        }
+        else if ((block == 7 and position == 1)or (block==2 and (position==2 or position==4)) or (block == 6 and (position == 1 or position == 3))) {
+            if (cols >= (img.W - 90)) {
+                cols = img.W - 90;
+            }
+        }
+        else{
         if (cols >= (img.W - 60)) {
             cols = img.W - 60;
         }
+        }
         if (cols <= 0) {
             cols = 0;
+        }
+        if (hitBlock(rows + 29, cols, block, position, blocks) == 1) {
+
+            blockspace(rows, cols, block, position, blocks);
+
+            rows = 1;
+            cols = 90;
+            position = 1;
+            block = rand() % 7 + 1;
+
+        }
+        int r = 0;
+        while (r < 20) {
+            int c = 0;
+            while (c < 10) {
+                if (blocks[r][c] == 1) {
+                    B1(img, r * 30, c * 30, 255, 213, 0);
+                }
+                else if (blocks[r][c] == 2) {
+                    B1(img, r * 30, c * 30, 255, 151, 8);
+                }
+                else if (blocks[r][c] == 3) {
+                    B1(img, r * 30, c * 30, 1, 221, 234);
+                }
+                else if (blocks[r][c] == 4) {
+                    B1(img, r * 30, c * 30, 234, 20, 28);
+                }
+                else if (blocks[r][c] == 5) {
+                    B1(img, r * 30, c * 30, 211, 10, 178);
+                }
+                else if (blocks[r][c] == 6) {
+                    B1(img, r * 30, c * 30, 0, 119, 211);
+                }
+                else if (blocks[r][c] == 7) {
+                    B1(img, r * 30, c * 30, 83, 218, 63);
+                }
+                c++;
+            }
+            r++;
         }
         if (block == 1) {
             cube(img, rows, cols,255,213,0);
@@ -339,10 +554,11 @@ int main() {
         else if (block == 7) {
             Sblock(img, rows, cols, position,83,218,63);
         }
-
+        
         if (block == 3 and position == 1) {
             if (rows >= (img.H - 120)) {
-                rows = 1;
+                blockspace(rows, cols, block, position, blocks);
+                rows = 30;
                 cols = 90;
                 position = 1;
                 block = rand() % 7 + 1;
@@ -350,15 +566,18 @@ int main() {
         }
         else if (block == 3 and position == 2) {
             if (rows >= (img.H - 30)) {
-                rows = 1;
+                blockspace(rows, cols, block, position, blocks);
+                rows = 30;
                 cols = 90;
                 position = 1;
                 block = rand() % 7 + 1;
             }
         }
         else {
+            
             if (rows >= (img.H - 60)) {
-                rows = 1;
+                blockspace(rows, cols, block, position, blocks);
+                rows = 30;
                 cols = 90;
                 position = 1;
                 block = rand() % 7 + 1;
