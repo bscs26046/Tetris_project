@@ -1,5 +1,6 @@
 #include "picture.h"
 #include "helper.h"
+#include "raylib.h"
 #include <iostream>
 using namespace std;
 void B1(Picture& img,int row,int col,unsigned char r, unsigned char g, unsigned char b ) {
@@ -386,6 +387,27 @@ void grid(Picture& img) {
         }
         return 0;
     }
+    int score(int blocks[20][10]) {
+        int rows = 0;
+        int cols;
+        int n=0;
+        while (rows < 20) {
+            n = 0;
+            cols = 0;
+            while (cols < 10) {
+                if (blocks[rows][cols] != 0){
+                    n += 1;
+                }
+                cols += 1;
+            }
+           
+            if (n == 10) {
+                return rows;
+            }
+            rows += 1;
+        }
+        return 21;
+    }
 void allblack(Picture& img,int row) {
     if (row > 1) {
         int col = 0;
@@ -408,181 +430,211 @@ Picture img; // Draw everything into ths Picture and display() will show it in a
 int main() {
     img.W = 300;
     img.H = 600;
-    
-   
+    int screen = 0;
+    InitAudioDevice();
+
+    Sound coin = LoadSound("coin.mp3");
 
     cout << "Q: quit\n";
     int rows =30;
     int cols = 90;
     int position = 1;
-    int block =rand()%7+1; 
+    int random = get_time();
+    int block =(rand()*random)%7+1; 
     int blocks[20][10] = {0};
     
-    while (display(img,60)) {
-        grid(img);
-        if(block==1){
-        cube(img, rows, cols, 0,0,0);
-        }
-        else if (block == 2) {
-            Lblock(img, rows, cols, position,0,0,0);
-        }
-        else if (block == 3) {
-            line(img, rows, cols, position,0,0,0);
-        }
-        else if (block == 4) {
-            Zblock(img, rows, cols, position,0,0,0);
-        }
-        else if (block == 5) {
-            Tblock(img, rows, cols, position,0,0,0);
-        }
-        else if (block == 6) {
-            Jblock(img, rows, cols, position,0,0,0);
-        }
-        else if (block == 7) {
-            Sblock(img, rows, cols, position,0,0,0);
-        }
-        rows = rows +1;
+    while (display(img, 60)) {
         
-        if (is_key_down(264)) {
-            rows = rows + 10;
-            if (rows >= (img.H - 30) and block == 3 and position == 2) {
-                rows = img.H - 30;
+            allblack(img, img.H);
+            grid(img);
+            if (block == 1) {
+                cube(img, rows, cols, 0, 0, 0);
             }
-            else if (block == 3 and position==1 and rows >= (img.H - 120)) {
-                rows = img.H - 120;
+            else if (block == 2) {
+                Lblock(img, rows, cols, position, 0, 0, 0);
             }
-            else if(rows >= (img.H - 60)){
-                rows = img.H - 60;
+            else if (block == 3) {
+                line(img, rows, cols, position, 0, 0, 0);
+            }
+            else if (block == 4) {
+                Zblock(img, rows, cols, position, 0, 0, 0);
+            }
+            else if (block == 5) {
+                Tblock(img, rows, cols, position, 0, 0, 0);
+            }
+            else if (block == 6) {
+                Jblock(img, rows, cols, position, 0, 0, 0);
+            }
+            else if (block == 7) {
+                Sblock(img, rows, cols, position, 0, 0, 0);
+            }
+            rows = rows + 1;
 
-            }
-        }
-        if (is_key_pressed(263) and rows<=(img.H-42)) {
-            cols = cols - 30;
-        }
-        if (is_key_pressed(262) and rows <= (img.H-42)) {
-            cols = cols + 30;
-        }
-        
-        if (is_key_pressed(265)) {
-            position = position + 1;
-            if (position > 2 and (block == 3 or block == 4 or block == 7)) {
-                position = 1;
-            }
-            else if (position > 4 and (block==6 or block==2 or block==5)) {
-                position = 1;
-            }
-        }
-        if (block == 3 and position == 1) {
-            if (cols >= (img.W - 30)) {
-                cols = img.W - 30;
-            }
-        }
-        else if (block == 3 and position == 2) {
-            if (cols >= (img.W - 120)) {
-                cols = img.W - 120;
-            }
-        }
-        else if ((block == 7 and position == 1)or (block==2 and (position==2 or position==4)) or (block == 6 and (position == 1 or position == 3))) {
-            if (cols >= (img.W - 90)) {
-                cols = img.W - 90;
-            }
-        }
-        else{
-        if (cols >= (img.W - 60)) {
-            cols = img.W - 60;
-        }
-        }
-        if (cols <= 0) {
-            cols = 0;
-        }
-        if (hitBlock(rows + 29, cols, block, position, blocks) == 1) {
+            if (is_key_down(264)) {
+                rows = rows + 10;
+                if (rows >= (img.H - 30) and block == 3 and position == 2) {
+                    rows = img.H - 30;
+                }
+                else if (block == 3 and position == 1 and rows >= (img.H - 120)) {
+                    rows = img.H - 120;
+                }
+                else if (rows >= (img.H - 60)) {
+                    rows = img.H - 60;
 
-            blockspace(rows, cols, block, position, blocks);
-
-            rows = 1;
-            cols = 90;
-            position = 1;
-            block = rand() % 7 + 1;
-
-        }
-        int r = 0;
-        while (r < 20) {
-            int c = 0;
-            while (c < 10) {
-                if (blocks[r][c] == 1) {
-                    B1(img, r * 30, c * 30, 255, 213, 0);
                 }
-                else if (blocks[r][c] == 2) {
-                    B1(img, r * 30, c * 30, 255, 151, 8);
-                }
-                else if (blocks[r][c] == 3) {
-                    B1(img, r * 30, c * 30, 1, 221, 234);
-                }
-                else if (blocks[r][c] == 4) {
-                    B1(img, r * 30, c * 30, 234, 20, 28);
-                }
-                else if (blocks[r][c] == 5) {
-                    B1(img, r * 30, c * 30, 211, 10, 178);
-                }
-                else if (blocks[r][c] == 6) {
-                    B1(img, r * 30, c * 30, 0, 119, 211);
-                }
-                else if (blocks[r][c] == 7) {
-                    B1(img, r * 30, c * 30, 83, 218, 63);
-                }
-                c++;
             }
-            r++;
-        }
-        if (block == 1) {
-            cube(img, rows, cols,255,213,0);
-        }
-        else if (block == 2) {
-            Lblock(img, rows, cols, position,255,151,8);
-        }
-        else if(block==3){
-        line(img, rows, cols, position,1,221,234);}
-        else if (block == 4) {
-            Zblock(img, rows, cols, position,234,20,28);
-        }
-        else if (block == 5) {
-            Tblock(img, rows, cols, position,211,10,178);
-        }
-        else if (block == 6) {
-            Jblock(img, rows, cols, position,0,119,211);
-        }
-        else if (block == 7) {
-            Sblock(img, rows, cols, position,83,218,63);
-        }
-        
-        if (block == 3 and position == 1) {
-            if (rows >= (img.H - 120)) {
+            if (is_key_pressed(263) and rows <= (img.H - 42)) {
+                cols = cols - 30;
+            }
+            if (is_key_pressed(262) and rows <= (img.H - 42)) {
+                cols = cols + 30;
+            }
+
+            if (is_key_pressed(265)) {
+                position = position + 1;
+                if (position > 2 and (block == 3 or block == 4 or block == 7)) {
+                    position = 1;
+                }
+                else if (position > 4 and (block == 6 or block == 2 or block == 5)) {
+                    position = 1;
+                }
+            }
+            if (block == 3 and position == 1) {
+                if (cols >= (img.W - 30)) {
+                    cols = img.W - 30;
+                }
+            }
+            else if (block == 3 and position == 2) {
+                if (cols >= (img.W - 120)) {
+                    cols = img.W - 120;
+                }
+            }
+            else if ((block == 7 and position == 1) or (block == 2 and (position == 2 or position == 4)) or (block == 6 and (position == 1 or position == 3)) or (block == 4 and position == 1)) {
+                if (cols >= (img.W - 90)) {
+                    cols = img.W - 90;
+                }
+            }
+            else {
+                if (cols >= (img.W - 60)) {
+                    cols = img.W - 60;
+                }
+            }
+            if (cols <= 0) {
+                cols = 0;
+            }
+            if (hitBlock(rows + 29, cols, block, position, blocks) == 1) {
+
                 blockspace(rows, cols, block, position, blocks);
+
                 rows = 30;
                 cols = 90;
                 position = 1;
                 block = rand() % 7 + 1;
+
             }
-        }
-        else if (block == 3 and position == 2) {
-            if (rows >= (img.H - 30)) {
-                blockspace(rows, cols, block, position, blocks);
-                rows = 30;
-                cols = 90;
-                position = 1;
-                block = rand() % 7 + 1;
+            int r = 0;
+            while (r < 20) {
+                int c = 0;
+                while (c < 10) {
+                    if (blocks[r][c] == 1) {
+                        B1(img, r * 30, c * 30, 255, 213, 0);
+                    }
+                    else if (blocks[r][c] == 2) {
+                        B1(img, r * 30, c * 30, 255, 151, 8);
+                    }
+                    else if (blocks[r][c] == 3) {
+                        B1(img, r * 30, c * 30, 1, 221, 234);
+                    }
+                    else if (blocks[r][c] == 4) {
+                        B1(img, r * 30, c * 30, 234, 20, 28);
+                    }
+                    else if (blocks[r][c] == 5) {
+                        B1(img, r * 30, c * 30, 211, 10, 178);
+                    }
+                    else if (blocks[r][c] == 6) {
+                        B1(img, r * 30, c * 30, 0, 119, 211);
+                    }
+                    else if (blocks[r][c] == 7) {
+                        B1(img, r * 30, c * 30, 83, 218, 63);
+                    }
+                    c++;
+                }
+                r++;
             }
-        }
-        else {
-            
-            if (rows >= (img.H - 60)) {
-                blockspace(rows, cols, block, position, blocks);
-                rows = 30;
-                cols = 90;
-                position = 1;
-                block = rand() % 7 + 1;
+            if (block == 1) {
+                cube(img, rows, cols, 255, 213, 0);
             }
-        }
+            else if (block == 2) {
+                Lblock(img, rows, cols, position, 255, 151, 8);
+            }
+            else if (block == 3) {
+                line(img, rows, cols, position, 1, 221, 234);
+            }
+            else if (block == 4) {
+                Zblock(img, rows, cols, position, 234, 20, 28);
+            }
+            else if (block == 5) {
+                Tblock(img, rows, cols, position, 211, 10, 178);
+            }
+            else if (block == 6) {
+                Jblock(img, rows, cols, position, 0, 119, 211);
+            }
+            else if (block == 7) {
+                Sblock(img, rows, cols, position, 83, 218, 63);
+            }
+
+            if (block == 3 and position == 1) {
+                if (rows >= (img.H - 120)) {
+                    blockspace(rows, cols, block, position, blocks);
+                    rows = 30;
+                    cols = 90;
+                    position = 1;
+                    block = rand() % 7 + 1;
+                }
+            }
+            else if (block == 3 and position == 2) {
+                if (rows >= (img.H - 30)) {
+                    blockspace(rows, cols, block, position, blocks);
+                    rows = 30;
+                    cols = 90;
+                    position = 1;
+                    block = rand() % 7 + 1;
+                }
+            }
+            else {
+
+                if (rows >= (img.H - 60)) {
+                    blockspace(rows, cols, block, position, blocks);
+                    rows = 30;
+                    cols = 90;
+                    position = 1;
+                    block = rand() % 7 + 1;
+                }
+            }
+            while (score(blocks) != 21) {
+                PlaySound(coin);
+                int r = score(blocks);
+
+                int i = r;
+
+                while (i > 0) {
+                    int j = 0;
+
+                    while (j < 10) {
+                        blocks[i][j] = blocks[i - 1][j];
+                        j++;
+                    }
+
+                    i--;
+                }
+
+                int j = 0;
+
+                while (j < 10) {
+                    blocks[0][j] = 0;
+                    j++;
+                }
+            }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
