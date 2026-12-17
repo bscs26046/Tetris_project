@@ -444,7 +444,28 @@ int main() {
     int blocks[20][10] = {0};
     
     while (display(img, 60)) {
-        
+        while(screen == 0) {
+            int rows = 0;
+            int cols = 0;
+                BeginDrawing();
+                DrawText("Tetris", 40, 200, 70, WHITE);
+                DrawText("Press Space to start", 40, 270, 20, WHITE);
+                DrawRectangle(0, img.H-30, 30, 30, RED);
+                DrawRectangle(32, img.H - 30, 30, 30, YELLOW);
+                DrawRectangle(15, img.H - 62, 30, 30, BLUE);
+                EndDrawing();
+
+                if (is_key_pressed('Q')) {
+                    close_display();   // display() returns false next time, so the loop ends
+                }
+                if (is_key_pressed(32)) {
+                    screen = screen + 1;
+                }
+            
+        }
+       
+        if (screen == 1) {
+
             allblack(img, img.H);
             grid(img);
             if (block == 1) {
@@ -635,12 +656,13 @@ int main() {
                     j++;
                 }
             }
-        if (is_key_pressed('Q')) {
+        }
+       if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
         // Your game goes here.
     }
-
+    
     return 0;
 }
 
