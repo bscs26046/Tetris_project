@@ -440,17 +440,28 @@ int main() {
     int scored = 0;
     int cols = 90;
     int position = 1;
+    int level = 1;
     int random = get_time();
     int block =(rand()*random)%7+1; 
     int blocks[20][10] = {0};
-    
+    int highscore = 0;
     while (display(img, 60)) {
         while(screen == 0) {
             int rows = 0;
             int cols = 0;
                 BeginDrawing();
+                ClearBackground(BLACK);
                 DrawText("Tetris", 40, 200, 70, WHITE);
-                DrawText("Press Space to start", 40, 270, 20, WHITE);
+                DrawText("Press Enter to start", 40, 270, 20, WHITE);
+                if (level == 1) {
+                    DrawText("Level: Easy", 70, 300, 25, WHITE);
+                }
+                if (level == 2) {
+                    DrawText("Level: Medium", 70, 300, 25, WHITE);
+                }
+                if (level == 3) {
+                    DrawText("Level: Hard", 70, 300, 25, WHITE);
+                }
                 DrawRectangle(20, 100, 20, 20, ORANGE);
                 DrawRectangle(42, 100, 20, 20, ORANGE);
                 DrawRectangle(42, 122, 20, 20, ORANGE);
@@ -480,12 +491,23 @@ int main() {
                 DrawRectangle(74, 500, 20, 20, (Color) { 0, 119, 211, 255 });
                 DrawRectangle(74, 478, 20, 20, (Color) { 0, 119, 211, 255 });
                 EndDrawing();
-
+                if (is_key_pressed(264)) {
+                    level+=1;
+                    if (level > 3) {
+                        level = 1;
+                    }
+                }
+                if (is_key_pressed(265)) {
+                    level -= 1;
+                    if (level < 1) {
+                        level = 3;
+                    }
+                }
                 if (is_key_pressed('Q')) {
                     close_display();  
                 }
-                if (is_key_pressed(32)) {
-                    screen = screen + 1;
+                if (is_key_pressed(257)) {
+                    screen = 1;
                 }
             
         }
@@ -520,7 +542,7 @@ int main() {
             else if (block == 7) {
                 Sblock(img, rows, cols, position, 0, 0, 0);
             }
-            rows = rows + 1;
+            rows = rows + level;
 
             if (is_key_down(264)) {
                 rows = rows + 10;
@@ -534,9 +556,6 @@ int main() {
                     rows = img.H - 60;
 
                 }
-            }
-            if (blocks[1][20] == 1) {
-                screen = 2;
             }
             if (is_key_pressed(263) and rows <= (img.H - 42)) {
                 cols = cols - 30;
@@ -668,6 +687,9 @@ int main() {
             while (score(blocks) != 21) {
                 PlaySound(coin);
                 scored += 10;
+                if (scored >= highscore) {
+                    highscore = scored;
+                }
                 int r = score(blocks);
                 int i = r;
                 while (i > 0) {
@@ -693,9 +715,12 @@ int main() {
                 DrawText("GAME OVER!!", 20, 200, 40, WHITE);
                 DrawText("Press ENTRE to restart", 20, 300, 20, WHITE);
                 DrawText(TextFormat("Score: %d", scored), 100, 250, 20, WHITE);
+                DrawText(TextFormat("High Score: %d", highscore), 80, 270, 20, WHITE);
                 EndDrawing();
                 
-
+                if (is_key_pressed('Q')) {
+                    close_display();   // display() returns false next time, so the loop ends
+                }
                 if (is_key_pressed(257)) {
                     rows = 1;
                     cols = 90;
@@ -710,7 +735,7 @@ int main() {
                         }
                         i++;
                     }
-                    screen=1;   
+                    screen=0;   
                 }
             }
         }
