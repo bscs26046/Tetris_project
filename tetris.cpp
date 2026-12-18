@@ -434,9 +434,10 @@ int main() {
     InitAudioDevice();
 
     Sound coin = LoadSound("coin.mp3");
-
+    Sound gameover = LoadSound("gameover.mp3");
     cout << "Q: quit\n";
     int rows =30;
+    int scored = 0;
     int cols = 90;
     int position = 1;
     int random = get_time();
@@ -450,20 +451,50 @@ int main() {
                 BeginDrawing();
                 DrawText("Tetris", 40, 200, 70, WHITE);
                 DrawText("Press Space to start", 40, 270, 20, WHITE);
-                DrawRectangle(0, img.H-30, 30, 30, RED);
-                DrawRectangle(32, img.H - 30, 30, 30, YELLOW);
-                DrawRectangle(15, img.H - 62, 30, 30, BLUE);
+                DrawRectangle(20, 100, 20, 20, ORANGE);
+                DrawRectangle(42, 100, 20, 20, ORANGE);
+                DrawRectangle(42, 122, 20, 20, ORANGE);
+                DrawRectangle(42, 144, 20, 20, ORANGE);
+                DrawRectangle(202, 500, 20, 20, YELLOW);
+                DrawRectangle(202, 522, 20, 20, YELLOW);
+                DrawRectangle(224, 500, 20, 20, YELLOW);
+                DrawRectangle(224, 522, 20, 20, YELLOW);
+                DrawRectangle(250, 30, 20, 20, (Color) { 1, 221, 234, 255 });
+                DrawRectangle(250, 52, 20, 20, (Color) { 1, 221, 234, 255 });
+                DrawRectangle(250, 74, 20, 20, (Color) { 1, 221, 234, 255 });
+                DrawRectangle(250, 96, 20, 20, (Color) { 1, 221, 234, 255 });
+                DrawRectangle(130, 120, 20, 20, (Color) { 211, 10, 178, 255 });
+                DrawRectangle(152, 120, 20, 20, (Color) { 211, 10, 178, 255 });
+                DrawRectangle(174, 120, 20, 20, (Color) { 211, 10, 178, 255 });
+                DrawRectangle(152, 142, 20, 20, (Color) { 211, 10, 178, 255 });
+                DrawRectangle(20, 350, 20, 20, (Color) { 234, 20, 28, 255 });
+                DrawRectangle(42, 350, 20, 20, (Color) { 234, 20, 28, 255 });
+                DrawRectangle(42, 372, 20, 20, (Color) { 234, 20, 28, 255 });
+                DrawRectangle(64, 372, 20, 20, (Color) { 234, 20, 28, 255 });
+                DrawRectangle(220, 350, 20, 20, (Color) { 83, 218, 63, 255 });
+                DrawRectangle(242, 350, 20, 20, (Color) { 83, 218, 63, 255 });
+                DrawRectangle(198, 372, 20, 20, (Color) { 83, 218, 63, 255 });
+                DrawRectangle(220, 372, 20, 20, (Color) { 83, 218, 63, 255 });
+                DrawRectangle(30, 500, 20, 20, (Color) { 0, 119, 211, 255 });
+                DrawRectangle(52, 500, 20, 20, (Color) { 0, 119, 211, 255 });
+                DrawRectangle(74, 500, 20, 20, (Color) { 0, 119, 211, 255 });
+                DrawRectangle(74, 478, 20, 20, (Color) { 0, 119, 211, 255 });
                 EndDrawing();
 
                 if (is_key_pressed('Q')) {
-                    close_display();   // display() returns false next time, so the loop ends
+                    close_display();  
                 }
                 if (is_key_pressed(32)) {
                     screen = screen + 1;
                 }
             
         }
-       
+        if (screen == 1) {
+            if (hitBlock(rows, cols, block, position, blocks) == 1) {
+                PlaySound(gameover);
+                screen = 2;
+            }
+        }
         if (screen == 1) {
 
             allblack(img, img.H);
@@ -503,6 +534,9 @@ int main() {
                     rows = img.H - 60;
 
                 }
+            }
+            if (blocks[1][20] == 1) {
+                screen = 2;
             }
             if (is_key_pressed(263) and rows <= (img.H - 42)) {
                 cols = cols - 30;
@@ -623,7 +657,6 @@ int main() {
                 }
             }
             else {
-
                 if (rows >= (img.H - 60)) {
                     blockspace(rows, cols, block, position, blocks);
                     rows = 30;
@@ -634,26 +667,35 @@ int main() {
             }
             while (score(blocks) != 21) {
                 PlaySound(coin);
+                scored += 10;
                 int r = score(blocks);
-
                 int i = r;
-
                 while (i > 0) {
                     int j = 0;
-
                     while (j < 10) {
                         blocks[i][j] = blocks[i - 1][j];
                         j++;
                     }
-
                     i--;
                 }
-
                 int j = 0;
-
                 while (j < 10) {
                     blocks[0][j] = 0;
                     j++;
+                }
+            }
+        }
+        if (screen == 2) {
+            while (screen == 2) {
+                
+                BeginDrawing();
+                ClearBackground(BLACK);
+                DrawText("GAME OVER!!", 20, 200, 40, WHITE);
+                DrawText("Press ENTRE to restart", 20, 300, 20, WHITE);
+                DrawText(TextFormat("Score: %d", scored), 100, 250, 20, WHITE);
+                EndDrawing();
+                if (is_key_pressed(257)) {
+                    screen=1;   
                 }
             }
         }
