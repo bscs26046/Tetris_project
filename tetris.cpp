@@ -694,7 +694,22 @@ int main() {
                 DrawText("Press ENTRE to restart", 20, 300, 20, WHITE);
                 DrawText(TextFormat("Score: %d", scored), 100, 250, 20, WHITE);
                 EndDrawing();
+                
+
                 if (is_key_pressed(257)) {
+                    rows = 1;
+                    cols = 90;
+                    allblack(img, img.H);
+                    int i = 0;
+                    int j;
+                    while (i < 20) {
+                        j = 0;
+                        while (j < 10) {
+                            blocks[i][j] = 0;
+                            j++;
+                        }
+                        i++;
+                    }
                     screen=1;   
                 }
             }
