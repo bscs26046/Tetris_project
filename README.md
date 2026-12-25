@@ -124,26 +124,44 @@ will lose these marks.
 
 ## My Project (fill this in)
 
+
 **How to use my program (controls):**
 Press enter to start the game
+
 Down arrow to move the block a little down
+
 Right arrow to move the block right
+
 Left arrow to move the block left
+
 Up arrow to change the orientation/position
+
 Press P to pause
+
 Press P again to resume
+
 Press Q to quit
 
+
 **Features that work:**
+
 7 Different blocks of different orientations
+
 Line is removed and a score is gained when scored
+
 A block can stack on another block
+
 A random block appear every time without having some speicific sequence 
 
+
 **Extra features (bonus):**
+
 Sounds are added, coin sound when scored and game over sound when loses.
+
 Pause and resume to pause the game
+
 Highscore and score
+
 starting and gameover screen
 
 **Known problems / things that do not work:**
