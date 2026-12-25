@@ -1,3 +1,4 @@
+//Roll number: BSCS26046
 #include "picture.h"
 #include "helper.h"
 #include "raylib.h"
@@ -435,6 +436,7 @@ int main() {
 
     Sound coin = LoadSound("coin.mp3");
     Sound gameover = LoadSound("gameover.mp3");
+    Music game = LoadMusicStream("tetris.mp3");
     cout << "Q: quit\n";
     int rows =30;
     int scored = 0;
@@ -445,8 +447,22 @@ int main() {
     int block =(rand()*random)%7+1; 
     int blocks[20][10] = {0};
     int highscore = 0;
+    PlayMusicStream(game);
     while (display(img, 60)) {
+        if (screen == 0 or screen == 1) {
+            UpdateMusicStream(game);
+        }
+        if (screen == 2) {
+            StopMusicStream(game);
+        }
+        if (screen == 3) {
+            PauseMusicStream(game);
+        }
+        if (screen == 1) {
+            ResumeMusicStream(game);
+        }
         while(screen == 0) {
+            UpdateMusicStream(game);
             int rows = 0;
             int cols = 0;
                 BeginDrawing();
@@ -571,6 +587,21 @@ int main() {
                 }
                 else if (position > 4 and (block == 6 or block == 2 or block == 5)) {
                     position = 1;
+                }
+            }
+            if (is_key_pressed('P')) {
+                screen = 3;
+            }
+            while (screen == 3) {
+                if (screen == 3) {
+                    BeginDrawing();
+                    DrawRectangle(0, 0, 300, 600, (Color) { 192, 192, 192,5 });
+                    DrawText("PAUSED", 90, 250, 30, BLACK);
+                    DrawText("Press P to resume", 65, 300, 20, BLACK);
+                    EndDrawing();
+                }
+                if (is_key_pressed('P')) {
+                    screen = 1;
                 }
             }
             if (block == 3 and position == 1) {
